@@ -20,7 +20,7 @@ Emprise : longitude 2.447 à 2.537, latitude 48.775 à 48.825. Récupération : 
 
 `{"fields": [...], "rows": [[valeur, ..., géométrie], ...]}`. Géométrie : `["P", [dx, dy, ...]]`, `["L", [[...], ...]]` ou `["A", [[[...], ...], ...]]`, en différences successives de millionièmes de degré à partir de (2.44, 48.77). `commun.couche(nom)` les lit et renvoie des coordonnées locales en mètres.
 
-Les noms de praticiens installés seuls ont été retirés de `osm.json` ; `05_lieux.py` refait ce tri si le fichier est remplacé.
+Les identifiants de bâtiments, inutiles ici, ont été retirés de `bat.json`. Les noms de praticiens installés seuls ont été retirés de `osm.json` ; `05_lieux.py` refait ce tri si le fichier est remplacé.
 
 ## Étapes
 
