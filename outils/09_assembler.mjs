@@ -1,0 +1,13 @@
+// Fabrique « Pave-GPS.html » : toute l'application (code, polices, carte, donnees) dans un seul fichier a ouvrir d'un double-clic.
+// Met aussi a jour site/sw.js : liste des fichiers a garder hors connexion, et version tiree de leur contenu.
+import fs from 'node:fs'; import crypto from 'node:crypto'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { build } from 'esbuild';
+const ici = path.dirname(fileURLToPath(import.meta.url)), site = path.join(ici, '../site'), sortie = process.argv[2] || path.join(ici, '../Pave-GPS.html'), lire = (f, e = 'utf8') => fs.readFileSync(path.join(site, f), e);
+const css = ['lib/maplibre-gl.css', 'css/polices.css', 'css/app.css'].map((f) => lire(f)).join('\n').replace(/url\("\.\.\/lib\/polices\/([^"]+)"\)/g, (_, f) => `url("data:font/woff2;base64,${lire('lib/polices/' + f, 'base64')}")`);
+const { outputFiles: [js] } = await build({ entryPoints: [path.join(site, 'js/app.js')], bundle: true, write: false, format: 'iife', target: 'es2022', charset: 'utf8', legalComments: 'inline', logOverride: { 'empty-import-meta': 'silent' } });
+const proteger = (s) => s.replace(/<\/(script|style)/gi, '<\\/$1'); // evite de fermer la balise par accident
+const donnees = fs.readdirSync(path.join(site, 'data')).filter((f) => f.endsWith('.bin')).map((f) => `<script type="text/plain" id="paquet-${f.slice(0, -4)}">${lire('data/' + f, 'base64')}</script>`).join('\n');
+let h = lire('index.html'); h = h.replace(/<link rel="(stylesheet|manifest|apple-touch-icon)"[^>]+>\n/g, '').replace('</head>', () => `<style>\n${css}\n</style>\n</head>`).replace('<script src="lib/maplibre-gl.js"></script>', () => `${donnees}\n<script>${proteger(lire('lib/maplibre-gl.js'))}</script>`).replace('<script type="module" src="js/app.js"></script>', () => `<script>\n${proteger(js.text)}</script>`);
+fs.writeFileSync(sortie, h); console.log(path.basename(sortie), (h.length / 1e6).toFixed(1) + ' Mo');
+
+const parcourir = (d) => fs.readdirSync(path.join(site, d), { withFileTypes: true }).flatMap((f) => (f.isDirectory() ? parcourir(path.join(d, f.name)) : [path.posix.join(d, f.name)])), garder = parcourir('').filter((f) => !/^(sw\.js|essai\.html|\.nojekyll)$|LICENSE|apercu/.test(f)).sort(), h1 = crypto.createHash('sha1'); for (const f of garder) h1.update(f).update(fs.readFileSync(path.join(site, f)));
+const version = 'pave-' + h1.digest('hex').slice(0, 8), sw = path.join(site, 'sw.js'); fs.writeFileSync(sw, fs.readFileSync(sw, 'utf8').replace(/const VERSION = .*\n/, () => `const VERSION = '${version}', FICHIERS = ${JSON.stringify(['./', ...garder]).replace(/,/g, ', ')};\n`)); console.log('sw.js', version, garder.length, 'fichiers');

@@ -1,0 +1,9 @@
+// Pictogrammes de l'interface, au trait.
+const T = (d, p = '') => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="miter" ${p}>${d}</svg>`;
+export const I = {
+  retour: T('<path d="M14 5l-7 7 7 7M7 12h13"/>', 'width="22" height="22"'), fermer: T('<path d="M6 6l12 12M18 6L6 18"/>', 'width="20" height="20"'), inverser: T('<path d="M8 20V5M4 9l4-4 4 4M16 4v15M12 15l4 4 4-4"/>', 'width="22" height="22"'),
+  logo: '<svg viewBox="96 80 320 352" width="26" height="28" aria-hidden="true"><path d="M256 86l154 85-154 85-154-85z" fill="#FFFDF8"/><path d="M102 171l154 85v170l-154-85z" fill="#D3C6AE"/><path d="M410 171l-154 85v170l154-85z" fill="#1F55D6"/><path d="M160 139l38-20 153 84-37 21z" fill="#E3D8C4"/><path d="M324 123l18 11-154 84-18-9z" fill="#1F55D6"/><path d="M256 86l154 85v170l-154 85-154-85V171z" fill="none" stroke="#36322C" stroke-width="14" stroke-linejoin="round"/></svg>',
+  position: T('<path d="M12 1v5M12 18v5M1 12h5M18 12h5"/><rect x="6" y="6" width="12" height="12"/><rect x="10.5" y="10.5" width="3" height="3" fill="currentColor"/>'), apercu: T('<path d="M5 20V9h9V4h5"/><rect x="3" y="17" width="4" height="4" fill="currentColor" stroke="none"/><rect x="17" y="2" width="4" height="4" fill="currentColor" stroke="none"/>'),
+  son: T('<path d="M3 9h4l5-4v14l-5-4H3zM16 9v6M20 6v12"/>'), muet: T('<path d="M3 9h4l5-4v14l-5-4H3zM16 9l5 6M21 9l-5 6"/>'), lune: T('<path d="M19 15A8.5 8.5 0 0 1 9 5a8.5 8.5 0 1 0 10 10z"/>'), soleil: T('<rect x="8" y="8" width="8" height="8"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4.5 4.5l2.6 2.6M16.9 16.9l2.6 2.6M4.5 19.5l2.6-2.6M16.9 7.1l2.6-2.6"/>'),
+  boussole: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l5 11H7z" fill="#1F55D6"/><path d="M12 23l-5-11h10z" fill="#B9AD97"/></svg>',
+};

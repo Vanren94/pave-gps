@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Pavé, GPS en cubes</title>
+<meta name="description" content="GPS de Saint-Maur-des-Fossés dessiné en cubes : recherche d'adresses, trajets en voiture, à vélo et à pied, guidage virage par virage.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pavé, GPS en cubes">
+<meta property="og:description" content="Un GPS de Saint-Maur-des-Fossés dessiné en cubes, sans compte ni publicité.">
+<meta property="og:url" content="https://vanren94.github.io/pave-gps/">
+<meta property="og:image" content="https://vanren94.github.io/pave-gps/lib/apercu.jpg">
+<meta property="og:locale" content="fr_FR">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4EEE1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l9 5-9 5-9-5z' fill='%23FDF4DF' stroke='%2336322C'/%3E%3Cpath d='M3 7l9 5v10l-9-5z' fill='%23D9CCB4' stroke='%2336322C'/%3E%3Cpath d='M21 7l-9 5v10l9-5z' fill='%231F55D6' stroke='%2336322C'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="lib/icone-180.png">
+<link rel="stylesheet" href="lib/maplibre-gl.css">
+<link rel="stylesheet" href="css/polices.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-vue="chargement">
+<div id="carte" role="application" aria-label="Carte de Saint-Maur-des-Fossés"></div>
+
+<div id="chargement" role="status"><div class="mur" aria-hidden="true"></div><p id="chargement-texte">Chargement de la carte de Saint-Maur</p></div>
+
+<main id="colonne">
+  <form id="recherche" class="bloc" role="search" autocomplete="off">
+    <button type="button" id="retour" class="nu" aria-label="Retour"></button>
+    <input id="champ" type="text" inputmode="search" enterkeyhint="search" placeholder="Où allez-vous ?" aria-label="Rechercher une adresse ou un lieu" role="combobox" aria-expanded="false" aria-controls="resultats" aria-autocomplete="list">
+    <button type="button" id="effacer" class="nu" aria-label="Effacer" hidden></button>
+  </form>
+  <div id="categories" role="group" aria-label="Lieux proches"></div>
+  <ul id="resultats" class="bloc" role="listbox" aria-label="Résultats" hidden></ul>
+  <section id="panneau" class="bloc" aria-live="polite" hidden></section>
+</main>
+
+<section id="guidage" aria-label="Guidage" hidden>
+  <div id="plaque"><div id="plaque-dessin"></div><div class="plaque-texte"><p id="plaque-dist"></p><p id="plaque-nom"></p></div></div>
+  <div id="ensuite" hidden></div>
+</section>
+<div id="rue-actuelle" hidden></div>
+<div id="vitesse" class="bloc" hidden><b>0</b><span>km/h</span><i id="limite" hidden></i></div>
+<section id="tableau" hidden aria-label="Trajet en cours">
+  <div id="simu" class="bloc" hidden></div>
+  <div id="barre" class="bloc"><div id="arrivee-h"><b></b><span>arrivée</span></div><div id="reste-t"><b></b><span></span></div><div id="reste-d"><b></b><span></span></div><button type="button" id="quitter" class="bouton">Quitter</button></div>
+</section>
+<p id="annonce" class="invisible" aria-live="assertive"></p>
+
+<nav id="outils" aria-label="Outils de la carte">
+  <button type="button" id="boussole" class="bloc carre" aria-label="Remettre le nord en haut"></button>
+  <button type="button" id="relief" class="bloc carre">2D</button>
+  <button type="button" id="nuit" class="bloc carre"></button>
+  <button type="button" id="son" class="bloc carre" aria-pressed="true" aria-label="Annonces vocales" hidden></button>
+  <button type="button" id="apercu" class="bloc carre" aria-label="Voir tout le trajet" hidden></button>
+  <button type="button" id="position" class="bloc carre" aria-label="Ma position"></button>
+  <span id="zoom" class="bloc"><button type="button" id="plus" class="nu" aria-label="Zoomer">+</button><button type="button" id="moins" class="nu" aria-label="Dézoomer">−</button></span>
+</nav>
+<button type="button" id="recentrer" class="bouton principal" hidden>Recentrer</button>
+<div id="message" role="alert" hidden></div>
+<footer id="credits"><button type="button" id="sources-ouvrir" class="lien">© IGN, <span class="large">Base Adresse Nationale, </span>OpenStreetMap<span class="large">, Île-de-France Mobilités</span><span class="etroit"> et autres sources</span></button><button type="button" id="mentions-ouvrir" class="lien">Mentions légales</button></footer>
+
+<dialog id="sources" aria-labelledby="sources-titre"></dialog>
+<noscript>Cette carte a besoin de JavaScript.</noscript>
+<script src="lib/maplibre-gl.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
